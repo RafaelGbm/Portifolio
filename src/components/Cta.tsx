@@ -33,7 +33,7 @@ export default function Cta({ email }: { email: string }) {
       </div>
 
       {/* faixa correndo com os assuntos */}
-      <div aria-hidden className="absolute inset-x-0 bottom-6 overflow-hidden border-y border-line py-3">
+      <div aria-hidden className="cta-strip mt-14 -mx-6 lg:-mx-16 overflow-hidden border-y border-line py-3">
         <div className="marquee flex w-max gap-10 font-mono text-xs uppercase tracking-widest text-muted-4" style={{ ["--speed" as string]: "40s" }}>
           {strip.map((t, i) => (
             <span key={i} className="flex items-center gap-10">

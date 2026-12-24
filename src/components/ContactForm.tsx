@@ -43,7 +43,7 @@ export default function ContactForm({ email }: { email: string }) {
         <textarea id="message" className={`${input} min-h-[160px]`} placeholder="message" value={form.message} onChange={set("message")} required />
         <input tabIndex={-1} autoComplete="off" aria-hidden className="hidden" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} />
         <button disabled={pending} className="inline-flex items-center justify-center gap-3 bg-violet-600 hover:bg-violet-700 disabled:opacity-60 text-white text-sm font-medium py-3.5 px-6 transition-colors">
-          <MethodBadge method="POST" className="!bg-[#1c1305]" /> {pending ? "enviando…" : "Enviar request"}
+          <MethodBadge method="POST" className="!bg-[#1c1305] !text-[#fcd34d]" /> {pending ? "enviando…" : "Enviar request"}
         </button>
         <p className="font-mono text-[11px] text-muted-5">
           ou direto: <a className="text-accent hover:text-accent-2" href={`mailto:${email}`}>{email}</a>

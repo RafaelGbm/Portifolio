@@ -285,6 +285,8 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
 
     /* destaques: os cards trocam no mesmo lugar */
     .fc-ui { display: flex; }
+    /* CTA: dentro da cena a faixa fica presa no pé da tela; fora dela, segue no fluxo abaixo do botão */
+    .cta-strip { position: absolute; left: 0; right: 0; bottom: 1.5rem; margin: 0; }
     .fc-box { height: 60vh; }
     .fc { position: absolute; inset: 0;
       animation: fc-in linear both, fc-out linear both; animation-timeline: --scene, --scene;

@@ -14,7 +14,8 @@ import { SITE_URL } from "@/lib/site";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 // só em palavras de destaque (ex.: "produto"); itálico 400, um arquivo pequeno
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-serif", display: "swap" });
+// preload: false — é usada em poucas palavras e não pode disputar banda com a foto do hero (LCP)
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-serif", display: "swap", preload: false });
 // "optional": se a fonte não chegar logo, fica a reserva monoespaçada nesta visita, sem trocar e empurrar o layout (CLS)
 const mono = JetBrains_Mono({
   subsets: ["latin"],

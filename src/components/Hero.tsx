@@ -58,6 +58,9 @@ export default function Hero({ profile }: { profile: Profile }) {
       {/* escurece tudo no fim da cena */}
       <div aria-hidden className="h-shade absolute inset-0 z-[25] bg-bg opacity-0 pointer-events-none" />
 
+      {/* celular: o texto fica por cima da foto; um degradê na cor do fundo garante a leitura (no claro, texto preto sobre camisa preta sumia) */}
+      <div aria-hidden className="lg:hidden absolute inset-x-0 bottom-0 h-[48%] z-[26] pointer-events-none bg-gradient-to-t from-bg via-bg/85 to-transparent" />
+
       {/* copy inferior esquerda */}
       <div className="h-out-l absolute z-30 left-6 lg:left-16 bottom-8 lg:bottom-14 max-w-[15rem] sm:max-w-sm">
         <div className="rise" style={{ ["--i" as string]: 4 }}>
