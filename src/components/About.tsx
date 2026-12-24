@@ -1,5 +1,6 @@
 import { MapPin, GraduationCap, Languages } from "lucide-react";
-import { Endpoint } from "./Endpoint";
+import { Endpoint, StatusPill } from "./Endpoint";
+import Json from "./Json";
 import { range } from "./Scene";
 import type { Profile } from "@/lib/types";
 
@@ -46,7 +47,26 @@ export default function About({ profile }: { profile: Profile }) {
             ))}
           </div>
         </div>
-        <div className="lg:col-span-5 lg:self-end flex flex-col items-center gap-6">
+        <div className="lg:col-span-5 lg:self-stretch flex flex-col justify-between gap-8">
+          {/* a "resposta" do GET /about, como uma API devolveria */}
+          <div className="s-down border border-line bg-surface/80 backdrop-blur-sm" style={range(18, 46)}>
+            <div className="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-muted-4">
+              <span>response · application/json</span>
+              <StatusPill code={200} text="OK" />
+            </div>
+            <Json
+              className="p-5"
+              data={{
+                name: profile.name,
+                role: profile.role,
+                company: "Econverse",
+                platforms: ["VTEX", "Shopify", "Wake"],
+                stack: ["React", "TypeScript", "Next.js", "React Native"],
+                location: profile.location,
+                languages: ["pt-BR", "en"],
+              }}
+            />
+          </div>
           <div className="w-full grid grid-cols-4 divide-x divide-line">
             {profile.stats.map((s, i) => {
               const st = splitStat(s.value);

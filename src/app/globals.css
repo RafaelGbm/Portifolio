@@ -180,6 +180,17 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
 .scene-pane { position: relative; padding-block: 6rem; }
 .count::before { content: attr(data-to); }
 .fc-ui { display: none; }
+.s-fill-accent { color: rgb(var(--accent-strong)); }
+
+/* elementos que só existem em um tema (ex.: o gráfico do GitHub, que é imagem) */
+:root[data-theme="light"] .theme-dark-only, :root:not([data-theme="light"]) .theme-light-only { display: none; }
+
+/* legenda do gráfico de contribuições (mesmas cores do SVG) */
+.contrib-l0 { background: rgb(var(--fg) / .07); }
+.contrib-l1 { background: rgb(var(--accent-strong) / .32); }
+.contrib-l2 { background: rgb(var(--accent-strong) / .58); }
+.contrib-l3 { background: rgb(var(--accent-strong) / .82); }
+.contrib-l4 { background: rgb(var(--accent-strong)); }
 
 @property --num { syntax: "<integer>"; inherits: false; initial-value: 0; }
 @property --cur { syntax: "<integer>"; inherits: false; initial-value: 1; }
@@ -214,6 +225,7 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
 @keyframes dot-on { from { opacity: .25; scale: .5; } to { opacity: 1; scale: 1; } }
 @keyframes item-on { from { opacity: .12; translate: -18px 0; } to { opacity: 1; translate: 0 0; } }
 @keyframes fill-text { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes down-reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes pop { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
 
 @supports (animation-timeline: view()) {
@@ -237,6 +249,8 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
     .s-up { animation: up linear both; animation-timeline: --scene; animation-range: contain var(--a, 10%) contain var(--b, 20%); }
     .s-line { animation: line-up linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
     .s-lit { animation: lit linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
+    .s-wipe { animation: ep-type linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
+    .s-down { animation: down-reveal linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
     .s-pop { animation: pop linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
     .s-item { animation: item-on linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
     .s-count::before { content: counter(num); }
@@ -284,7 +298,8 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
 
     /* CTA: o título se "pinta" conforme o scroll */
     .s-fill { background: linear-gradient(90deg, rgb(var(--fg)) 0 50%, rgb(var(--ghost)) 50% 100%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: fill-text linear both; animation-timeline: --scene; animation-range: contain 8% contain 45%; }
+      animation: fill-text linear both; animation-timeline: --scene; animation-range: contain var(--a, 8%) contain var(--b, 45%); }
+    .s-fill.s-fill-accent { background-image: linear-gradient(90deg, rgb(var(--accent-strong)) 0 50%, rgb(var(--ghost)) 50% 100%); }
   }
 }
 
