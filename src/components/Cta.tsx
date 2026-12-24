@@ -13,7 +13,7 @@ export default function Cta({ email }: { email: string }) {
         <Link href="/contact" data-magnetic className="shine inline-flex items-center gap-3 bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium py-3.5 px-7 rounded-full transition-colors">
           POST /contact <ArrowUpRight size={15} />
         </Link>
-        <a href={`mailto:${email}`} data-cursor="MAIL" className="u-grow font-mono text-xs text-[#a6a6a6] hover:text-[#f0f0f0]">
+        <a href={`mailto:${email}`} data-cursor="MAIL" className="u-grow font-mono text-xs text-muted-1 hover:text-fg">
           {email}
         </a>
       </div>

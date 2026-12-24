@@ -22,10 +22,10 @@ export default function Typing() {
   }, []);
   return (
     <div className="font-mono text-sm md:text-base flex flex-wrap items-center gap-x-2">
-      <span className="text-violet-500">$</span>
-      <span className="text-violet-300">curl</span>
-      <span className="text-[#858585]">-H</span>
-      <span className="text-[#a6a6a6]">&quot;role: {text}<span className="cursor-blink text-violet-400">|</span>&quot;</span>
+      <span className="text-accent-strong">$</span>
+      <span className="text-accent-2">curl</span>
+      <span className="text-muted-4">-H</span>
+      <span className="text-muted-1">&quot;role: {text}<span className="cursor-blink text-accent">|</span>&quot;</span>
     </div>
   );
 }

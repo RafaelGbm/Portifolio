@@ -94,14 +94,14 @@ export default function GithubStats({ data }: { data: GithubData }) {
             target="_blank"
             rel="noopener noreferrer"
             data-spotlight
-            className="s-pop block border border-[#1e1e1e] hover:border-violet-500/50 p-6 transition-colors"
+            className="s-pop block border border-line hover:border-violet-500/50 p-6 transition-colors"
             style={range(14 + i * 7, 28 + i * 7)}
             aria-label={`${v} ${label} no GitHub`}
           >
-            <div aria-hidden className="text-4xl font-black text-violet-400 leading-none mb-2 tabular-nums">
+            <div aria-hidden className="text-4xl font-black text-accent leading-none mb-2 tabular-nums">
               <span className="count s-count" data-to={v} style={range(14 + i * 7, 52, { "--to-n": v })} />
             </div>
-            <div aria-hidden className="font-mono text-[10px] uppercase tracking-widest text-[#858585]">{label}</div>
+            <div aria-hidden className="font-mono text-[10px] uppercase tracking-widest text-muted-4">{label}</div>
           </a>
         ))}
       </div>
