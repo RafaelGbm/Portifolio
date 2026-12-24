@@ -17,7 +17,7 @@ export default function Cta({ email }: { email: string }) {
         <StatusPill code={201} text="Created" />
       </div>
 
-      <h2 className="font-black tracking-tighter leading-[0.86] text-[17vw] lg:text-[11.5vw] mb-8">
+      <h2 className="font-black tracking-tighter leading-[0.86] text-[15vw] lg:text-[min(7vw,12.5vh)] mb-8">
         <span className="s-fill block" style={range(6, 26)}>Vamos</span>
         <em className="s-fill s-fill-accent accent-serif block -mt-[0.04em]" style={range(18, 40)}>conversar?</em>
       </h2>
