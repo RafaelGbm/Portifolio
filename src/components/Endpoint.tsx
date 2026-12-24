@@ -5,9 +5,9 @@ export const METHOD_STYLE: Record<string, string> = {
   POST: "text-amber-300 border-amber-500/30 bg-amber-500/10",
 };
 
-export function MethodBadge({ method }: { method: string }) {
+export function MethodBadge({ method, className = "" }: { method: string; className?: string }) {
   return (
-    <span className={`font-mono text-[10px] font-bold tracking-widest border px-1.5 py-0.5 ${METHOD_STYLE[method] ?? ""}`}>{method}</span>
+    <span className={`font-mono text-[10px] font-bold tracking-widest border px-1.5 py-0.5 ${METHOD_STYLE[method] ?? ""} ${className}`}>{method}</span>
   );
 }
 
@@ -47,12 +47,12 @@ export function Endpoint({
     <header id={id} className="mb-10 scroll-mt-24">
       <div className="ep-row flex flex-wrap items-center gap-3 mb-4 font-mono text-xs">
         <MethodBadge method={method} />
-        <span className="text-[#888]">{path}</span>
+        <span className="text-[#a6a6a6]">{path}</span>
         <span className="h-px flex-1 min-w-6 bg-[#1e1e1e]" />
         <StatusPill code={status} text={statusText} />
       </div>
       <Heading className="ep-title text-4xl lg:text-5xl font-black tracking-tighter text-[#f0f0f0]">{titleClassName ? <span className={titleClassName}>{title}</span> : title}</Heading>
-      {children && <p className="ep-title text-[#555] text-sm max-w-md leading-relaxed mt-3">{children}</p>}
+      {children && <p className="ep-title text-[#858585] text-sm max-w-md leading-relaxed mt-3">{children}</p>}
     </header>
   );
 }

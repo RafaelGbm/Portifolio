@@ -101,7 +101,7 @@ export default function GithubStats({ data }: { data: GithubData }) {
             <div aria-hidden className="text-4xl font-black text-violet-400 leading-none mb-2 tabular-nums">
               <span className="count s-count" data-to={v} style={range(14 + i * 7, 52, { "--to-n": v })} />
             </div>
-            <div aria-hidden className="font-mono text-[10px] uppercase tracking-widest text-[#555]">{label}</div>
+            <div aria-hidden className="font-mono text-[10px] uppercase tracking-widest text-[#858585]">{label}</div>
           </a>
         ))}
       </div>

@@ -36,11 +36,11 @@ export default function Experience({ items }: { items: Exp[] }) {
                       </span>
                     )}
                   </div>
-                  <p className="font-mono text-[10px] uppercase tracking-widest text-[#555] mb-1.5">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-[#858585] mb-1.5">
                     {e.period}
                     {e.place ? ` · ${e.place}` : ""}
                   </p>
-                  <p className="text-[#777] text-sm leading-relaxed max-w-2xl">{e.description}</p>
+                  <p className="text-[#9a9a9a] text-sm leading-relaxed max-w-2xl">{e.description}</p>
                 </div>
               </li>
             );

@@ -17,7 +17,7 @@ function render(v: V, depth: number): ReactNode {
           {v.map((x, i) => (
             <span key={i}>
               {render(x, depth)}
-              {i < v.length - 1 && <span className="text-[#555]">, </span>}
+              {i < v.length - 1 && <span className="text-[#858585]">, </span>}
             </span>
           ))}
           ]
@@ -46,7 +46,7 @@ function render(v: V, depth: number): ReactNode {
         <span key={k}>
           {pad(depth + 1)}
           <span className="text-violet-300">&quot;{k}&quot;</span>
-          <span className="text-[#555]">: </span>
+          <span className="text-[#858585]">: </span>
           {render(x, depth + 1)}
           {i < entries.length - 1 ? ",\n" : "\n"}
         </span>

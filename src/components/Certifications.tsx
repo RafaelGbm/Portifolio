@@ -14,11 +14,11 @@ export default function Certifications({ items }: { items: Certification[] }) {
               <span className="font-mono text-[#2a2a2a] group-hover:text-violet-500 text-3xl font-black leading-none w-12 shrink-0 select-none transition-colors">{String(i + 1).padStart(2, "0")}</span>
               <div className="flex-1 min-w-0">
                 <h3 className="font-black text-lg tracking-tight mb-1">{c.name}</h3>
-                <p className="text-[#555] group-hover:text-[#888] text-sm leading-relaxed transition-colors">{c.description}</p>
+                <p className="text-[#858585] group-hover:text-[#a6a6a6] text-sm leading-relaxed transition-colors">{c.description}</p>
               </div>
               <div className="flex flex-col items-end gap-1 shrink-0">
                 <span className="font-mono text-[10px] uppercase tracking-widest text-violet-400 border border-violet-500/20 px-2 py-0.5">{c.institution}</span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#444]">{c.year}</span>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#7d7d7d]">{c.year}</span>
               </div>
             </div>
           </div>

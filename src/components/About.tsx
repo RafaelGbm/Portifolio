@@ -40,7 +40,7 @@ export default function About({ profile }: { profile: Profile }) {
             {rows.map(({ icon: Icon, label, value }, i) => (
               <div key={label} className={`s-up row-fill border-t ${i === rows.length - 1 ? "border-b" : ""} border-[#1e1e1e] py-4 flex items-center gap-5`} style={range(50 + i * 4, 58 + i * 4)}>
                 <Icon className="text-violet-400 shrink-0" size={15} />
-                <span className="font-mono text-[10px] uppercase tracking-widest text-[#555] w-24 shrink-0">{label}</span>
+                <span className="font-mono text-[10px] uppercase tracking-widest text-[#858585] w-24 shrink-0">{label}</span>
                 <span className="font-semibold text-sm">{value}</span>
               </div>
             ))}
@@ -64,7 +64,7 @@ export default function About({ profile }: { profile: Profile }) {
                       s.value
                     )}
                   </div>
-                  <div aria-hidden className="font-mono text-[9px] uppercase tracking-widest text-[#555]">{s.label}</div>
+                  <div aria-hidden className="font-mono text-[9px] uppercase tracking-widest text-[#858585]">{s.label}</div>
                 </div>
               );
             })}

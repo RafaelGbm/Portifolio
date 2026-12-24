@@ -15,7 +15,7 @@ export default function Hero({ profile }: { profile: Profile }) {
     <div className="after-intro relative overflow-hidden min-h-[100svh] h-full px-6 lg:px-16 pt-24">
       {/* linha de request */}
       <div className="h-top relative z-30">
-        <div className="rise flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[#666]" style={{ ["--i" as string]: 0 }}>
+        <div className="rise flex items-center justify-between font-mono text-[10px] uppercase tracking-widest text-[#8f8f8f]" style={{ ["--i" as string]: 0 }}>
           <span className="flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
             GET / → 200 OK
@@ -83,7 +83,7 @@ export default function Hero({ profile }: { profile: Profile }) {
           <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-[#ffffff22] pt-5">
             {meta.map(([k, v]) => (
               <div key={k}>
-                <dt className="font-mono text-[9px] uppercase tracking-widest text-[#777]">{k}</dt>
+                <dt className="font-mono text-[9px] uppercase tracking-widest text-[#9a9a9a]">{k}</dt>
                 <dd className="text-sm font-medium">{v}</dd>
               </div>
             ))}

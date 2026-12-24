@@ -20,7 +20,7 @@ export default function Navbar() {
                 href={r.path}
                 aria-current={isActive(r.path) ? "page" : undefined}
                 className={`flex items-center justify-center min-w-6 gap-2 px-1.5 sm:px-3 py-2 font-mono text-[11px] sm:text-xs transition-colors ${
-                  isActive(r.path) ? "text-[#f0f0f0]" : "text-[#555] hover:text-[#f0f0f0]"
+                  isActive(r.path) ? "text-[#f0f0f0]" : "text-[#858585] hover:text-[#f0f0f0]"
                 }`}
               >
                 <span className="hidden sm:inline"><MethodBadge method={r.method} /></span>

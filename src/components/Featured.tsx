@@ -13,7 +13,7 @@ export default function Featured({ projects, total }: { projects: Project[]; tot
     <div className="h-full flex flex-col justify-center px-6 lg:px-16 lg:pt-16 max-w-[90rem]" style={{ "--n": n } as CSSProperties}>
       <div className="flex items-end justify-between gap-6">
         <div className="flex-1"><Endpoint path="/projects?featured=true" title="Destaques" /></div>
-        <div className="fc-ui mb-10 items-center gap-4 font-mono text-xs text-[#555]">
+        <div className="fc-ui mb-10 items-center gap-4 font-mono text-xs text-[#858585]">
           <span className="text-[#f0f0f0] text-2xl font-black tabular-nums"><span className="fc-count" /></span>
           <span>/ {String(n).padStart(2, "0")}</span>
           <span className="relative block w-28 h-px bg-[#222]"><span className="fc-bar absolute inset-0 bg-violet-500" /></span>
@@ -40,13 +40,13 @@ export default function Featured({ projects, total }: { projects: Project[]; tot
                 </div>
               </div>
               <div className="lg:col-span-5 p-6 lg:p-10 flex flex-col justify-center">
-                <span className="font-mono text-[10px] text-[#555] mb-4">{String(i + 1).padStart(2, "0")} · GET /projects/{p.slug}</span>
+                <span className="font-mono text-[10px] text-[#858585] mb-4">{String(i + 1).padStart(2, "0")} · GET /projects/{p.slug}</span>
                 <div className="flex flex-wrap gap-1.5 mb-4">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
                 <h3 className="font-black text-3xl tracking-tight mb-3 flex items-center gap-2">
                   {p.title}
-                  <ArrowUpRight size={20} className="text-[#333] group-hover:text-violet-400 group-hover:rotate-45 transition-[color,transform] duration-300" />
+                  <ArrowUpRight size={20} className="text-[#7d7d7d] group-hover:text-violet-400 group-hover:rotate-45 transition-[color,transform] duration-300" />
                 </h3>
-                <p className="text-[#777] text-sm leading-relaxed line-clamp-5">{p.description}</p>
+                <p className="text-[#9a9a9a] text-sm leading-relaxed line-clamp-5">{p.description}</p>
                 <span className="mt-6 inline-flex items-center gap-2 font-mono text-[11px] text-violet-400 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300">
                   ver detalhes →
                 </span>

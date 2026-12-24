@@ -12,7 +12,7 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
       <div className="border border-[#1e1e1e] bg-[#0b0b0b] mb-8">
         <Json className="p-5" data={{ error: "internal_server_error", message: "algo quebrou do meu lado" }} />
       </div>
-      <button onClick={reset} className="self-start bg-violet-500 hover:bg-violet-400 text-white text-sm font-medium py-3 px-6 transition-colors">retry request</button>
+      <button onClick={reset} className="self-start bg-violet-600 hover:bg-violet-700 text-white text-sm font-medium py-3 px-6 transition-colors">retry request</button>
     </section>
   );
 }

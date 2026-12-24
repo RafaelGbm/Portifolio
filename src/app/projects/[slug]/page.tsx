@@ -24,7 +24,7 @@ export default async function ProjectPage({ params }: Props) {
   if (!p) notFound();
   return (
     <article className="px-6 lg:px-16 pt-32 pb-24 max-w-[70rem]">
-      <Link href="/projects" className="inline-flex items-center gap-2 font-mono text-xs text-[#555] hover:text-violet-400 mb-8">
+      <Link href="/projects" className="inline-flex items-center gap-2 font-mono text-xs text-[#858585] hover:text-violet-400 mb-8">
         <ArrowLeft size={13} /> GET /projects
       </Link>
       <Endpoint as="h1" path={`/projects/${p.slug}`} title={p.title} />
@@ -34,13 +34,13 @@ export default async function ProjectPage({ params }: Props) {
         </div>
         <div className="lg:col-span-5">
           <div className="flex flex-wrap gap-1.5 mb-5">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
-          <p className="text-[#888] leading-relaxed mb-8">{p.description}</p>
+          <p className="text-[#a6a6a6] leading-relaxed mb-8">{p.description}</p>
           <div className="flex flex-wrap gap-3">
-            <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border border-[#2a2a2a] hover:border-violet-500 text-[#888] hover:text-[#f0f0f0] text-xs font-mono py-2.5 px-4 transition-colors">
+            <a href={p.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border border-[#2a2a2a] hover:border-violet-500 text-[#a6a6a6] hover:text-[#f0f0f0] text-xs font-mono py-2.5 px-4 transition-colors">
               GitHub <ArrowUpRight size={11} />
             </a>
             {p.site && (
-              <a href={p.site} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 bg-violet-500 hover:bg-violet-400 text-white text-xs font-mono py-2.5 px-4 transition-colors">
+              <a href={p.site} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 bg-violet-600 hover:bg-violet-700 text-white text-xs font-mono py-2.5 px-4 transition-colors">
                 Ver projeto <ArrowUpRight size={11} />
               </a>
             )}

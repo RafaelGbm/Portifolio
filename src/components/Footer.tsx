@@ -14,7 +14,7 @@ const LinkedinIcon = () => (
 );
 
 export default function Footer({ profile }: { profile: Profile }) {
-  const link = "flex items-center gap-1.5 text-[#444] hover:text-violet-400 transition-colors font-mono text-[11px] uppercase tracking-widest";
+  const link = "flex items-center gap-1.5 text-[#7d7d7d] hover:text-violet-400 transition-colors font-mono text-[11px] uppercase tracking-widest";
   return (
     <footer className="border-t border-[#1a1a1a] px-6 lg:px-16 py-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-8">
@@ -22,14 +22,14 @@ export default function Footer({ profile }: { profile: Profile }) {
           <Link href="/" title="Voltar ao início" className="inline-block font-mono text-xl font-bold mb-1 hover:text-violet-300 transition-colors">
             <span className="text-violet-500">/</span>GASPAR<span className="text-violet-500">_</span>
           </Link>
-          <p className="font-mono text-[10px] uppercase tracking-widest text-[#444]">{profile.name} · {profile.role}</p>
+          <p className="font-mono text-[10px] uppercase tracking-widest text-[#7d7d7d]">{profile.name} · {profile.role}</p>
         </div>
         <div className="flex items-center gap-6">
           <a href={profile.github} target="_blank" rel="noopener noreferrer" className={link}><GithubIcon />GitHub</a>
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={link}><LinkedinIcon />LinkedIn</a>
           <a href={`mailto:${profile.email}`} className={link}><Mail size={14} />E-mail</a>
         </div>
-        <p className="font-mono text-[10px] uppercase tracking-widest text-[#333]">© {new Date().getFullYear()}</p>
+        <p className="font-mono text-[10px] uppercase tracking-widest text-[#7d7d7d]">© {new Date().getFullYear()}</p>
       </div>
     </footer>
   );

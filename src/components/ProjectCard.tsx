@@ -25,10 +25,10 @@ export default function ProjectCard({ project: p, preload = false }: { project: 
         <div className="flex flex-wrap gap-1.5 mb-3">{p.tags.map((t) => <Tag key={t}>{t}</Tag>)}</div>
         <h2 className="font-black text-xl tracking-tight mb-2 flex items-center gap-2">
           {p.title}
-          <ArrowUpRight size={16} className="text-[#333] group-hover:text-violet-400 group-hover:rotate-45 transition-[color,transform] duration-300" />
+          <ArrowUpRight size={16} className="text-[#7d7d7d] group-hover:text-violet-400 group-hover:rotate-45 transition-[color,transform] duration-300" />
         </h2>
-        <p className="text-[#555] group-hover:text-[#777] text-sm leading-relaxed line-clamp-3 transition-colors">{p.description}</p>
-        <span className="mt-4 font-mono text-[10px] text-[#444]">GET /projects/{p.slug}</span>
+        <p className="text-[#858585] group-hover:text-[#9a9a9a] text-sm leading-relaxed line-clamp-3 transition-colors">{p.description}</p>
+        <span className="mt-4 font-mono text-[10px] text-[#7d7d7d]">GET /projects/{p.slug}</span>
       </div>
     </Link>
   );

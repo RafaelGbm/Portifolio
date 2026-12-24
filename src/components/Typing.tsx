@@ -24,8 +24,8 @@ export default function Typing() {
     <div className="font-mono text-sm md:text-base flex flex-wrap items-center gap-x-2">
       <span className="text-violet-500">$</span>
       <span className="text-violet-300">curl</span>
-      <span className="text-[#555]">-H</span>
-      <span className="text-[#888]">&quot;role: {text}<span className="cursor-blink text-violet-400">|</span>&quot;</span>
+      <span className="text-[#858585]">-H</span>
+      <span className="text-[#a6a6a6]">&quot;role: {text}<span className="cursor-blink text-violet-400">|</span>&quot;</span>
     </div>
   );
 }

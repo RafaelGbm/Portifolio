@@ -21,13 +21,13 @@ export default function ProjectsHeader({ tags, tag, count }: { tags: string[]; t
       </Endpoint>
 
       <div className="flex flex-wrap gap-2 mb-10">
-        <Link href="/projects" scroll={false} className={`${chip} ${!active ? "border-violet-500 text-violet-300" : "border-[#222] text-[#666] hover:border-violet-500/50"}`}>all</Link>
+        <Link href="/projects" scroll={false} className={`${chip} ${!active ? "border-violet-500 text-violet-300" : "border-[#222] text-[#8f8f8f] hover:border-violet-500/50"}`}>all</Link>
         {tags.map((t) => (
           <Link
             key={t}
             href={`/projects?tag=${encodeURIComponent(t)}`}
             scroll={false}
-            className={`${chip} ${active === tagKey(t) ? "border-violet-500 text-violet-300" : "border-[#222] text-[#666] hover:border-violet-500/50"}`}
+            className={`${chip} ${active === tagKey(t) ? "border-violet-500 text-violet-300" : "border-[#222] text-[#8f8f8f] hover:border-violet-500/50"}`}
           >
             ?tag={t}
           </Link>

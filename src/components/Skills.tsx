@@ -14,7 +14,7 @@ function Row({ items, reverse, speed, scrollClass }: { items: Skill[]; reverse?:
             <div key={i} className="chip flex items-center gap-2.5 bg-[#111] border border-[#1e1e1e] px-4 py-2.5 shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {s.icon && <img src={s.icon} alt="" width={16} height={16} loading="lazy" className="w-4 h-4 object-contain" />}
-              <span className="text-sm text-[#666] font-medium whitespace-nowrap transition-colors">{s.title}</span>
+              <span className="text-sm text-[#8f8f8f] font-medium whitespace-nowrap transition-colors">{s.title}</span>
             </div>
           ))}
         </div>
