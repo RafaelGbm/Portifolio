@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -8,10 +8,14 @@ import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
 import RouteTransition from "@/components/RouteTransition";
 import SiteChrome from "@/components/SiteChrome";
+import { themeScript } from "@/components/ThemeToggle";
 import { getProfile } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+// só em palavras de destaque (ex.: "produto"); itálico 400, um arquivo pequeno
+// preload: false — é usada em poucas palavras e não pode disputar banda com a foto do hero (LCP)
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-serif", display: "swap", preload: false });
 // "optional": se a fonte não chegar logo, fica a reserva monoespaçada nesta visita, sem trocar e empurrar o layout (CLS)
 const mono = JetBrains_Mono({
   subsets: ["latin"],
@@ -61,7 +65,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     sameAs: [profile.github, profile.linkedin],
   };
   return (
-    <html lang="pt-BR" className={`${sans.variable} ${mono.variable}`}>
+    // suppressHydrationWarning: o data-theme é aplicado pelo script antes do React hidratar
+    <html lang="pt-BR" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <SiteChrome>

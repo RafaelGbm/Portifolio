@@ -6,7 +6,7 @@ import { MethodBadge, StatusPill } from "./Endpoint";
 type Res = { code: number; text: string; body: Record<string, string | Record<string, string>> };
 const STATUS_TEXT: Record<number, string> = { 201: "Created", 400: "Bad Request", 422: "Unprocessable Entity", 429: "Too Many Requests", 502: "Bad Gateway", 0: "Network Error" };
 
-const input = "w-full bg-[#0b0b0b] border border-[#222] focus:border-violet-500 outline-none px-4 py-3 text-sm text-[#f0f0f0] placeholder:text-[#7d7d7d] transition-colors font-mono";
+const input = "w-full bg-surface border border-line focus:border-violet-500 outline-none px-4 py-3 text-sm text-fg placeholder:text-muted-5 transition-colors font-mono";
 
 export default function ContactForm({ email }: { email: string }) {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -43,20 +43,20 @@ export default function ContactForm({ email }: { email: string }) {
         <textarea id="message" className={`${input} min-h-[160px]`} placeholder="message" value={form.message} onChange={set("message")} required />
         <input tabIndex={-1} autoComplete="off" aria-hidden className="hidden" name="website" value={website} onChange={(e) => setWebsite(e.target.value)} />
         <button disabled={pending} className="inline-flex items-center justify-center gap-3 bg-violet-600 hover:bg-violet-700 disabled:opacity-60 text-white text-sm font-medium py-3.5 px-6 transition-colors">
-          <MethodBadge method="POST" className="!bg-[#1c1305]" /> {pending ? "enviando…" : "Enviar request"}
+          <MethodBadge method="POST" className="!bg-[#1c1305] !text-[#fcd34d]" /> {pending ? "enviando…" : "Enviar request"}
         </button>
-        <p className="font-mono text-[11px] text-[#7d7d7d]">
-          ou direto: <a className="text-violet-400 hover:text-violet-300" href={`mailto:${email}`}>{email}</a>
+        <p className="font-mono text-[11px] text-muted-5">
+          ou direto: <a className="text-accent hover:text-accent-2" href={`mailto:${email}`}>{email}</a>
         </p>
       </form>
 
       <div className="flex flex-col gap-4">
-        <div className="border border-[#1e1e1e] bg-[#0b0b0b]">
-          <div className="border-b border-[#1e1e1e] px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-[#858585]">request body</div>
+        <div className="border border-line bg-surface">
+          <div className="border-b border-line px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-muted-4">request body</div>
           <Json data={{ name: form.name, email: form.email, message: form.message }} className="p-5" />
         </div>
-        <div className="border border-[#1e1e1e] bg-[#0b0b0b]" aria-live="polite">
-          <div className="flex items-center justify-between border-b border-[#1e1e1e] px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-[#858585]">
+        <div className="border border-line bg-surface" aria-live="polite">
+          <div className="flex items-center justify-between border-b border-line px-4 py-2.5 font-mono text-[10px] uppercase tracking-widest text-muted-4">
             <span>response</span>
             {res ? <StatusPill code={res.code} text={res.text} /> : <span>aguardando…</span>}
           </div>

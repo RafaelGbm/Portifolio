@@ -5,16 +5,16 @@ function Row({ items, reverse, speed, scrollClass }: { items: Skill[]; reverse?:
   const doubled = [...items, ...items];
   return (
     <div className="overflow-hidden relative" aria-hidden>
-      <div className="absolute left-0 inset-y-0 w-20 bg-gradient-to-r from-[#080808] to-transparent z-10 pointer-events-none" />
-      <div className="absolute right-0 inset-y-0 w-20 bg-gradient-to-l from-[#080808] to-transparent z-10 pointer-events-none" />
+      <div className="absolute left-0 inset-y-0 w-20 bg-gradient-to-r from-bg to-transparent z-10 pointer-events-none" />
+      <div className="absolute right-0 inset-y-0 w-20 bg-gradient-to-l from-bg to-transparent z-10 pointer-events-none" />
       {/* fora: anda com o scroll (CSS) · dentro: marquee contínuo, pausa no hover */}
       <div className={scrollClass}>
         <div className={`marquee ${reverse ? "reverse" : ""} flex gap-3 w-max py-1 hover:[animation-play-state:paused]`} style={{ ["--speed" as string]: `${speed}s` }}>
           {doubled.map((s, i) => (
-            <div key={i} className="chip flex items-center gap-2.5 bg-[#111] border border-[#1e1e1e] px-4 py-2.5 shrink-0">
+            <div key={i} className="chip flex items-center gap-2.5 bg-surface-2 border border-line px-4 py-2.5 shrink-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {s.icon && <img src={s.icon} alt="" width={16} height={16} loading="lazy" className="w-4 h-4 object-contain" />}
-              <span className="text-sm text-[#8f8f8f] font-medium whitespace-nowrap transition-colors">{s.title}</span>
+              <span className="text-sm text-muted-3 font-medium whitespace-nowrap transition-colors">{s.title}</span>
             </div>
           ))}
         </div>

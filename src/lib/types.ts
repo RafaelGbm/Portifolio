@@ -6,6 +6,8 @@ export type Project = {
   mockup?: boolean;
   featured?: boolean;
   tags: string[];
+  /** cor de destaque do projeto (hex): brilho atrás da imagem, borda e spotlight */
+  accent?: string;
   github: string;
   site?: string;
 };

@@ -5,10 +5,10 @@ type V = string | number | boolean | null | V[] | { [k: string]: V };
 const pad = (n: number) => "  ".repeat(n);
 
 function render(v: V, depth: number): ReactNode {
-  if (v === null) return <span className="text-rose-400">null</span>;
-  if (typeof v === "string") return <span className="text-emerald-300">&quot;{v}&quot;</span>;
-  if (typeof v === "number") return <span className="text-amber-300">{v}</span>;
-  if (typeof v === "boolean") return <span className="text-rose-400">{String(v)}</span>;
+  if (v === null) return <span className="text-err">null</span>;
+  if (typeof v === "string") return <span className="text-ok">&quot;{v}&quot;</span>;
+  if (typeof v === "number") return <span className="text-warn">{v}</span>;
+  if (typeof v === "boolean") return <span className="text-err">{String(v)}</span>;
   if (Array.isArray(v)) {
     if (v.every((x) => typeof x !== "object")) {
       return (
@@ -17,7 +17,7 @@ function render(v: V, depth: number): ReactNode {
           {v.map((x, i) => (
             <span key={i}>
               {render(x, depth)}
-              {i < v.length - 1 && <span className="text-[#858585]">, </span>}
+              {i < v.length - 1 && <span className="text-muted-4">, </span>}
             </span>
           ))}
           ]
@@ -45,8 +45,8 @@ function render(v: V, depth: number): ReactNode {
       {entries.map(([k, x], i) => (
         <span key={k}>
           {pad(depth + 1)}
-          <span className="text-violet-300">&quot;{k}&quot;</span>
-          <span className="text-[#858585]">: </span>
+          <span className="text-accent-2">&quot;{k}&quot;</span>
+          <span className="text-muted-4">: </span>
           {render(x, depth + 1)}
           {i < entries.length - 1 ? ",\n" : "\n"}
         </span>
@@ -59,7 +59,7 @@ function render(v: V, depth: number): ReactNode {
 
 export default function Json({ data, className = "" }: { data: V; className?: string }) {
   return (
-    <pre className={`font-mono text-[12px] sm:text-[13px] leading-relaxed text-[#9a9a9a] whitespace-pre-wrap break-words ${className}`}>
+    <pre className={`font-mono text-[12px] sm:text-[13px] leading-relaxed text-muted-2 whitespace-pre-wrap break-words ${className}`}>
       {render(data, 0)}
     </pre>
   );

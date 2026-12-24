@@ -2,15 +2,73 @@
 @tailwind components;
 @tailwind utilities;
 
-html { scroll-behavior: smooth; color-scheme: dark; }
-body { min-height: 100vh; background: #080808; color: #f0f0f0; }
+/* ---------- tokens de cor (R G B) ---------- */
+:root {
+  --bg: 8 8 8; --surface: 11 11 11; --surface-2: 17 17 17; --surface-3: 13 13 13;
+  --line: 30 30 30; --line-strong: 51 51 51;
+  --fg: 240 240 240; --fg-2: 187 187 187;
+  --muted-1: 166 166 166; --muted-2: 154 154 154; --muted-3: 143 143 143; --muted-4: 133 133 133; --muted-5: 125 125 125;
+  --ghost: 42 42 42;
+  --accent: 167 139 250; --accent-2: 196 181 253; --accent-strong: 139 92 246;
+  --ok: 52 211 153; --warn: 252 211 77; --err: 251 113 133;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: 243 242 248; --surface: 255 255 255; --surface-2: 236 235 243; --surface-3: 238 237 245;
+  --line: 220 218 230; --line-strong: 196 192 212;
+  --fg: 15 15 20; --fg-2: 58 58 70;
+  --muted-1: 72 72 84; --muted-2: 80 80 92; --muted-3: 88 88 100; --muted-4: 94 94 106; --muted-5: 102 102 114;
+  --ghost: 205 201 222;
+  --accent: 109 40 217; --accent-2: 91 33 182; --accent-strong: 124 58 237;
+  --ok: 4 120 87; --warn: 146 64 14; --err: 190 18 60;
+  color-scheme: light;
+}
+
+html { scroll-behavior: smooth; }
+
+/* troca de tema: o tema novo abre num círculo a partir do clique (View Transitions API) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-reveal .75s cubic-bezier(.7,0,.2,1); }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0)); }
+  to { clip-path: circle(150vmax at var(--theme-x, 50%) var(--theme-y, 0)); }
+}
+@keyframes theme-icon { from { rotate: -90deg; scale: .4; opacity: 0; } }
+.theme-icon { animation: theme-icon .5s cubic-bezier(.2,.7,.2,1); }
+body { min-height: 100vh; color: rgb(var(--fg)); background: var(--dots), rgb(var(--bg)); }
+
+/* grade de pontinhos (fundo da página e de cada cena) */
+:root { --dots: radial-gradient(rgb(var(--fg) / .07) 1px, transparent 1.4px) 0 0 / 26px 26px; }
+
+/* grão de filme sutil por cima de tudo (imagem estática, não pesa); no claro, grão escuro */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+:root[data-theme="light"] body::after {
+  opacity: .06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* palavras de destaque em serifada itálica (contraste com a Inter pesada) */
+.accent-serif { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; padding-right: .04em; }
+
+/* rodapé: "/GASPAR_" gigante, cortado na base */
+.footer-mark { overflow: hidden; margin-top: 2.5rem; line-height: .78; height: .62em; font-size: 19vw; text-align: center; white-space: nowrap;
+  font-family: var(--font-mono), ui-monospace, monospace; font-weight: 800; letter-spacing: -.06em;
+  color: rgb(var(--fg) / .08); }
+.footer-mark > span { display: inline-block; }
+@supports (animation-timeline: view()) {
+  @keyframes wordmark { from { opacity: 0; letter-spacing: .12em; translate: 0 45%; } to { opacity: 1; letter-spacing: -.06em; translate: 0 0; } }
+  .footer-mark > span { animation: wordmark linear both; animation-timeline: view(); animation-range: entry 5% entry 100%; }
+}
 ::selection { background: rgba(139, 92, 246, 0.4); }
 
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 .cursor-blink { animation: blink 1s step-end infinite; }
 
 /* paint-order: o contorno vai por baixo do preenchimento, então só a borda externa aparece */
-.text-stroke { -webkit-text-stroke: 4px #f0f0f0; paint-order: stroke fill; color: #080808; }
+.text-stroke { -webkit-text-stroke: 4px rgb(var(--fg)); paint-order: stroke fill; color: rgb(var(--bg)); }
 
 @keyframes marquee-forward { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @keyframes marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
@@ -33,7 +91,9 @@ body { min-height: 100vh; background: #080808; color: #f0f0f0; }
   -webkit-mask: url(/_next/image?url=%2Frafael-hero.webp&w=384&q=75) center / 100% 100% no-repeat; mask: url(/_next/image?url=%2Frafael-hero.webp&w=384&q=75) center / 100% 100% no-repeat; }
 .photo-rim { background: linear-gradient(100deg, rgb(167 139 250 / .55), rgb(124 92 255 / 0) 38%), linear-gradient(260deg, rgb(56 189 248 / .25), transparent 30%);
   mix-blend-mode: screen; opacity: .7; transition: opacity .6s ease; }
-.photo-shade { background: linear-gradient(to top, #080808 0%, rgb(8 8 8 / .75) 14%, rgb(8 8 8 / 0) 42%); }
+.photo-shade { background: linear-gradient(to top, rgb(var(--bg)) 0%, rgb(var(--bg) / .75) 14%, rgb(var(--bg) / 0) 42%); }
+/* no claro, esfumar muito deixa a camisa preta cinza: só um toque na base */
+:root[data-theme="light"] .photo-shade { background: linear-gradient(to top, rgb(var(--bg)) 0%, rgb(var(--bg) / 0) 9%); }
 .photo-hover { transition: scale .8s cubic-bezier(.2,.7,.2,1), filter .6s ease; }
 .photo-hover:hover { scale: 1.025; }
 .photo-hover:hover .photo-rim { opacity: 1; }
@@ -67,6 +127,16 @@ body { min-height: 100vh; background: #080808; color: #f0f0f0; }
   background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgb(139 92 246 / .16), transparent 60%); }
 [data-spotlight]:hover::before { opacity: 1; }
 
+/* cor de cada projeto (--pc): brilho atrás do celular, borda e spotlight no hover */
+.proj-glow { background: radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--pc, #8b5cf6) 40%, transparent), transparent 68%), rgb(var(--surface-3)); }
+:root[data-theme="light"] .proj-glow { background: radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--pc, #8b5cf6) 30%, transparent), transparent 70%), rgb(var(--surface-3)); }
+.proj-card:hover { border-color: color-mix(in srgb, var(--pc, #8b5cf6) 65%, transparent); }
+.proj-card[data-spotlight]::before { background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), color-mix(in srgb, var(--pc, #8b5cf6) 22%, transparent), transparent 60%); }
+
+/* inclinação 3D seguindo o mouse (--rx/--ry vêm do components/Cursor) */
+[data-tilt] { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), translate .3s cubic-bezier(.2,.7,.2,1), border-color .3s; }
+
 /* brilho que atravessa o botão */
 .shine { position: relative; overflow: hidden; isolation: isolate; }
 .shine::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; translate: -120% 0;
@@ -87,13 +157,14 @@ body { min-height: 100vh; background: #080808; color: #f0f0f0; }
 .chip img { filter: grayscale(1) opacity(.6); transition: filter .3s; }
 .chip:hover { translate: 0 -3px; border-color: rgb(139 92 246 / .6); background-color: rgb(139 92 246 / .08); }
 .chip:hover img { filter: none; }
-.chip:hover span { color: #f0f0f0; }
+.chip:hover span { color: rgb(var(--fg)); }
 
 /* brilho violeta que acompanha o mouse no site todo (posição vem do components/Cursor, só transform) */
 .cur-glow { position: fixed; left: 0; top: 0; z-index: 45; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; pointer-events: none;
   border-radius: 9999px; background: radial-gradient(closest-side, rgb(139 92 246 / .16), rgb(139 92 246 / .05) 45%, transparent);
   mix-blend-mode: screen; opacity: 0; transition: opacity .5s; will-change: transform; }
 html.has-cursor .cur-glow { opacity: 1; }
+:root[data-theme="light"] .cur-glow { mix-blend-mode: multiply; background: radial-gradient(closest-side, rgb(139 92 246 / .14), rgb(139 92 246 / .04) 45%, transparent); }
 
 /* cursor próprio */
 html.has-cursor, html.has-cursor * { cursor: none !important; }
@@ -119,6 +190,17 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
 .scene-pane { position: relative; padding-block: 6rem; }
 .count::before { content: attr(data-to); }
 .fc-ui { display: none; }
+.s-fill-accent { color: rgb(var(--accent-strong)); }
+
+/* elementos que só existem em um tema (ex.: o gráfico do GitHub, que é imagem) */
+:root[data-theme="light"] .theme-dark-only, :root:not([data-theme="light"]) .theme-light-only { display: none; }
+
+/* legenda do gráfico de contribuições (mesmas cores do SVG) */
+.contrib-l0 { background: rgb(var(--fg) / .07); }
+.contrib-l1 { background: rgb(var(--accent-strong) / .32); }
+.contrib-l2 { background: rgb(var(--accent-strong) / .58); }
+.contrib-l3 { background: rgb(var(--accent-strong) / .82); }
+.contrib-l4 { background: rgb(var(--accent-strong)); }
 
 @property --num { syntax: "<integer>"; inherits: false; initial-value: 0; }
 @property --cur { syntax: "<integer>"; inherits: false; initial-value: 1; }
@@ -153,6 +235,7 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
 @keyframes dot-on { from { opacity: .25; scale: .5; } to { opacity: 1; scale: 1; } }
 @keyframes item-on { from { opacity: .12; translate: -18px 0; } to { opacity: 1; translate: 0 0; } }
 @keyframes fill-text { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes down-reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 @keyframes pop { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
 
 @supports (animation-timeline: view()) {
@@ -161,7 +244,7 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
     /* -125vh: a próxima cena fica presa 25vh antes da atual sair; nesses 25vh a íris abre por cima */
     .scene + .scene { margin-top: -125vh; }
     .scene-pane {
-      position: sticky; top: 0; height: 100vh; overflow: hidden; padding-block: 0; background: #080808;
+      position: sticky; top: 0; height: 100vh; overflow: hidden; padding-block: 0; background: var(--dots), rgb(var(--bg));
       animation: pane-in linear both, pane-out linear both;
       animation-timeline: --scene, --scene;
       animation-range: contain 0% contain 25vh, contain calc(100% - 25vh) contain 100%;
@@ -176,6 +259,8 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
     .s-up { animation: up linear both; animation-timeline: --scene; animation-range: contain var(--a, 10%) contain var(--b, 20%); }
     .s-line { animation: line-up linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
     .s-lit { animation: lit linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
+    .s-wipe { animation: ep-type linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
+    .s-down { animation: down-reveal linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
     .s-pop { animation: pop linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
     .s-item { animation: item-on linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
     .s-count::before { content: counter(num); }
@@ -200,6 +285,8 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
 
     /* destaques: os cards trocam no mesmo lugar */
     .fc-ui { display: flex; }
+    /* CTA: dentro da cena a faixa fica presa no pé da tela; fora dela, segue no fluxo abaixo do botão */
+    .cta-strip { position: absolute; left: 0; right: 0; bottom: 1.5rem; margin: 0; }
     .fc-box { height: 60vh; }
     .fc { position: absolute; inset: 0;
       animation: fc-in linear both, fc-out linear both; animation-timeline: --scene, --scene;
@@ -222,13 +309,17 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
     .t-dot { animation: dot-on linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
 
     /* CTA: o título se "pinta" conforme o scroll */
-    .s-fill { background: linear-gradient(90deg, #f0f0f0 0 50%, #2a2a2a 50% 100%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-      animation: fill-text linear both; animation-timeline: --scene; animation-range: contain 8% contain 45%; }
+    .s-fill { background: linear-gradient(90deg, rgb(var(--fg)) 0 50%, rgb(var(--ghost)) 50% 100%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: fill-text linear both; animation-timeline: --scene; animation-range: contain var(--a, 8%) contain var(--b, 45%); }
+    .s-fill.s-fill-accent { background-image: linear-gradient(90deg, rgb(var(--accent-strong)) 0 50%, rgb(var(--ghost)) 50% 100%); }
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .footer-mark > span { animation: none; }
+  ::view-transition-new(root) { animation: none; }
+  .theme-icon { animation: none; }
   .marquee, .cursor-blink { animation: none; }
   .rise { opacity: 1; animation: none; }
   .photo-reveal { clip-path: none; animation: none; }
