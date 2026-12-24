@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ROUTES } from "@/lib/site";
 import { MethodBadge } from "./Endpoint";
+import ThemeToggle from "./ThemeToggle";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -28,6 +29,7 @@ export default function Navbar() {
               </Link>
             </li>
           ))}
+          <li className="ml-1 sm:ml-2"><ThemeToggle /></li>
         </ul>
       </div>
     </nav>

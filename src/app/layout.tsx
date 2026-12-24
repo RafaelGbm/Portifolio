@@ -8,6 +8,7 @@ import Footer from "@/components/Footer";
 import Cursor from "@/components/Cursor";
 import RouteTransition from "@/components/RouteTransition";
 import SiteChrome from "@/components/SiteChrome";
+import { themeScript } from "@/components/ThemeToggle";
 import { getProfile } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
@@ -61,7 +62,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     sameAs: [profile.github, profile.linkedin],
   };
   return (
-    <html lang="pt-BR" className={`${sans.variable} ${mono.variable}`}>
+    // suppressHydrationWarning: o data-theme é aplicado pelo script antes do React hidratar
+    <html lang="pt-BR" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <SiteChrome>

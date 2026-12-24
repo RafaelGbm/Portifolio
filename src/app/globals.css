@@ -25,6 +25,16 @@
 }
 
 html { scroll-behavior: smooth; }
+
+/* troca de tema: o tema novo abre num círculo a partir do clique (View Transitions API) */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-reveal .75s cubic-bezier(.7,0,.2,1); }
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--theme-x, 50%) var(--theme-y, 0)); }
+  to { clip-path: circle(150vmax at var(--theme-x, 50%) var(--theme-y, 0)); }
+}
+@keyframes theme-icon { from { rotate: -90deg; scale: .4; opacity: 0; } }
+.theme-icon { animation: theme-icon .5s cubic-bezier(.2,.7,.2,1); }
 body { min-height: 100vh; background: rgb(var(--bg)); color: rgb(var(--fg)); }
 ::selection { background: rgba(139, 92, 246, 0.4); }
 
@@ -56,6 +66,8 @@ body { min-height: 100vh; background: rgb(var(--bg)); color: rgb(var(--fg)); }
 .photo-rim { background: linear-gradient(100deg, rgb(167 139 250 / .55), rgb(124 92 255 / 0) 38%), linear-gradient(260deg, rgb(56 189 248 / .25), transparent 30%);
   mix-blend-mode: screen; opacity: .7; transition: opacity .6s ease; }
 .photo-shade { background: linear-gradient(to top, rgb(var(--bg)) 0%, rgb(var(--bg) / .75) 14%, rgb(var(--bg) / 0) 42%); }
+/* no claro, esfumar muito deixa a camisa preta cinza: só um toque na base */
+:root[data-theme="light"] .photo-shade { background: linear-gradient(to top, rgb(var(--bg)) 0%, rgb(var(--bg) / 0) 9%); }
 .photo-hover { transition: scale .8s cubic-bezier(.2,.7,.2,1), filter .6s ease; }
 .photo-hover:hover { scale: 1.025; }
 .photo-hover:hover .photo-rim { opacity: 1; }
@@ -116,6 +128,7 @@ body { min-height: 100vh; background: rgb(var(--bg)); color: rgb(var(--fg)); }
   border-radius: 9999px; background: radial-gradient(closest-side, rgb(139 92 246 / .16), rgb(139 92 246 / .05) 45%, transparent);
   mix-blend-mode: screen; opacity: 0; transition: opacity .5s; will-change: transform; }
 html.has-cursor .cur-glow { opacity: 1; }
+:root[data-theme="light"] .cur-glow { mix-blend-mode: multiply; background: radial-gradient(closest-side, rgb(139 92 246 / .14), rgb(139 92 246 / .04) 45%, transparent); }
 
 /* cursor próprio */
 html.has-cursor, html.has-cursor * { cursor: none !important; }
@@ -251,6 +264,8 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  ::view-transition-new(root) { animation: none; }
+  .theme-icon { animation: none; }
   .marquee, .cursor-blink { animation: none; }
   .rise { opacity: 1; animation: none; }
   .photo-reveal { clip-path: none; animation: none; }
