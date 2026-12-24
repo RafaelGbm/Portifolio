@@ -38,6 +38,8 @@ export const project = defineType({
     defineField({ name: "mockup", type: "boolean", description: "Imagem é um mockup de celular (object-contain)", initialValue: false }),
     defineField({ name: "featured", type: "boolean", initialValue: false }),
     defineField({ name: "tags", type: "array", of: [{ type: "string" }], options: { layout: "tags" } }),
+    defineField({ name: "accent", title: "Cor de destaque", type: "string", description: "Hex, ex.: #a855f7",
+      validation: (r) => r.regex(/^#[0-9a-fA-F]{6}$/, { name: "hex" }) }),
     defineField({ name: "github", type: "url" }),
     defineField({ name: "site", type: "url" }),
     order,

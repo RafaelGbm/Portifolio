@@ -23,6 +23,7 @@ export const profile: Profile = {
 export const projects: Project[] = [
   {
     slug: "one-voice",
+    accent: "#a855f7",
     title: "One Voice",
     description:
       "App de gestão de ministérios de louvor, desenvolvido do zero. O coração é o algoritmo de escala automática: distribui os músicos considerando instrumento, naipe vocal e disponibilidade, com um sistema de punição que evita sobrecarregar as mesmas pessoas. Inclui setlists com transposição de tom, biblioteca de músicas e dados em tempo real com Supabase.",
@@ -34,6 +35,7 @@ export const projects: Project[] = [
   },
   {
     slug: "centimeterx",
+    accent: "#22d3ee",
     title: "Centimeter-X",
     description:
       "App de campo para topografia de alta precisão (GNSS/RTK). Coleta georreferenciada de ocorrências, gestão de rovers e estimativa da estação-base mais próxima, integrando a API da NASA para correção de posicionamento — de metros para centímetros de precisão. Backend próprio em Spring Boot.",
@@ -45,6 +47,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fordvinshare",
+    accent: "#3b82f6",
     title: "Ford VIN Share",
     description:
       "App desenvolvido em parceria com a Ford (FIAP), integrando APIs de inteligência artificial para otimizar processos internos. Na mesma base, uma frente Cliente (garantia, agendamento, concessionárias, chat com IA) e uma Analista (KPIs de VIN Share, leads em risco, segmentação preditiva), com backend Java/Spring Boot no Azure, login JWT e modo offline via React Query.",
@@ -56,6 +59,7 @@ export const projects: Project[] = [
   },
   {
     slug: "firesentinel",
+    accent: "#f97316",
     title: "FireSentinel",
     description:
       "Desenvolvi o módulo de IA para previsão de queimadas e a integração com sensores IoT — coleta de dados em tempo real, análise de risco e disparo de alertas via CLI em Python.",
@@ -67,6 +71,7 @@ export const projects: Project[] = [
   },
   {
     slug: "portal-filmes",
+    accent: "#ef4444",
     title: "PortalFilmes",
     description:
       "Consome a API do TMDB para exibir filmes e séries com detalhes e trailers. Implementei sistema de favoritos persistido localmente — sem backend, sem perder dados entre sessões.",
@@ -77,6 +82,7 @@ export const projects: Project[] = [
   },
   {
     slug: "fe-club",
+    accent: "#f59e0b",
     title: "FE-Club",
     description:
       "Meu primeiro projeto em React — foco total em construir um front-end polido e funcional. Aprendi componentização, estado e roteamento enquanto entregava uma interface de jogo completa.",
@@ -87,6 +93,7 @@ export const projects: Project[] = [
   },
   {
     slug: "melodia",
+    accent: "#22c55e",
     title: "Melodia",
     description:
       "Interface de streaming construída com SASS e Bootstrap — arquitetura pensada para escalar com uma API real. Foco em UI consistente e experiência fluida de navegação entre playlists.",
@@ -97,6 +104,7 @@ export const projects: Project[] = [
   },
   {
     slug: "ecotrend",
+    accent: "#84cc16",
     title: "EcoTrend",
     description:
       "E-commerce com carrinho funcional, gerenciamento de estado dos produtos e catálogo por categorias. Foco na experiência de compra — do browse ao checkout.",

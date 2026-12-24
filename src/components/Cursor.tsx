@@ -32,6 +32,8 @@ export default function Cursor() {
     const root = document.documentElement;
     let x = -100, y = -100, rx = -100, ry = -100, raf = 0, shown = false;
     let magnet: HTMLElement | null = null;
+    let tilt: HTMLElement | null = null;
+    const untilt = (el: HTMLElement | null) => { el?.style.setProperty("--rx", "0deg"); el?.style.setProperty("--ry", "0deg"); };
 
     const frame = () => {
       rx += (x - rx) * (reduce ? 1 : 0.2);
@@ -67,8 +69,18 @@ export default function Cursor() {
         const r = m.getBoundingClientRect();
         m.style.translate = `${(x - (r.left + r.width / 2)) * 0.3}px ${(y - (r.top + r.height / 2)) * 0.4}px`;
       }
+
+      // cards inclinam até 5° na direção do mouse
+      const tl = reduce ? null : (t?.closest?.("[data-tilt]") as HTMLElement | null);
+      if (tilt && tilt !== tl) untilt(tilt);
+      tilt = tl;
+      if (tl) {
+        const r = tl.getBoundingClientRect();
+        tl.style.setProperty("--ry", `${((x - r.left) / r.width - 0.5) * 10}deg`);
+        tl.style.setProperty("--rx", `${-((y - r.top) / r.height - 0.5) * 10}deg`);
+      }
     };
-    const leave = () => { root.classList.remove("has-cursor"); shown = false; };
+    const leave = () => { root.classList.remove("has-cursor"); shown = false; untilt(tilt); tilt = null; };
 
     addEventListener("pointermove", move, { passive: true });
     document.addEventListener("mouseleave", leave);

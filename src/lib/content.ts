@@ -39,7 +39,7 @@ export const getProfile = async () =>
 
 export const getProjects = () =>
   fromSanity<Project[]>(
-    `*[_type=="project"]|order(order asc){ "slug": slug.current, title, description, image, mockup, featured, tags, github, site }`,
+    `*[_type=="project"]|order(order asc){ "slug": slug.current, title, description, image, mockup, featured, tags, accent, github, site }`,
     seed.projects,
     (r) => r.map((p: any) => ({ ...p, image: p.image ? urlFor(p.image).width(1400).auto("format").url() : "/preview.png", tags: p.tags ?? [] })),
   );

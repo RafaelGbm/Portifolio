@@ -29,7 +29,7 @@ export default async function ProjectPage({ params }: Props) {
       </Link>
       <Endpoint as="h1" path={`/projects/${p.slug}`} title={p.title} />
       <div className="grid lg:grid-cols-12 gap-10 items-start">
-        <div className={`lg:col-span-7 relative ${p.mockup ? "bg-surface-3" : "bg-surface-2"} border border-line`} style={{ aspectRatio: "3/2" }}>
+        <div className={`lg:col-span-7 relative ${p.mockup ? "proj-glow" : "bg-surface-2"} border border-line`} style={{ aspectRatio: "3/2", "--pc": p.accent } as React.CSSProperties}>
           <Image src={p.image} alt={p.title} fill preload fetchPriority="high" sizes="(min-width:1024px) 55vw, 100vw" className={p.mockup ? "object-contain p-4" : "object-cover"} />
         </div>
         <div className="lg:col-span-5">

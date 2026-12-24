@@ -9,8 +9,8 @@ export function Tag({ children }: { children: React.ReactNode }) {
 
 export default function ProjectCard({ project: p, preload = false }: { project: Project; preload?: boolean }) {
   return (
-    <Link href={`/projects/${p.slug}`} data-spotlight className="group w-full flex flex-col border border-line hover:border-violet-500/40 hover:-translate-y-1 transition-[border-color,transform] duration-300">
-      <div className={`relative overflow-hidden ${p.mockup ? "bg-surface-3" : "bg-surface-2"}`} style={{ aspectRatio: "16/9" }}>
+    <Link href={`/projects/${p.slug}`} data-spotlight data-tilt className="proj-card group w-full flex flex-col border border-line hover:[translate:0_-4px]" style={{ "--pc": p.accent } as React.CSSProperties}>
+      <div className={`relative overflow-hidden ${p.mockup ? "proj-glow" : "bg-surface-2"}`} style={{ aspectRatio: "16/9" }}>
         <Image
           src={p.image}
           alt={p.title}

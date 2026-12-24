@@ -127,6 +127,16 @@ body::after {
   background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgb(139 92 246 / .16), transparent 60%); }
 [data-spotlight]:hover::before { opacity: 1; }
 
+/* cor de cada projeto (--pc): brilho atrás do celular, borda e spotlight no hover */
+.proj-glow { background: radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--pc, #8b5cf6) 40%, transparent), transparent 68%), rgb(var(--surface-3)); }
+:root[data-theme="light"] .proj-glow { background: radial-gradient(circle at 50% 62%, color-mix(in srgb, var(--pc, #8b5cf6) 30%, transparent), transparent 70%), rgb(var(--surface-3)); }
+.proj-card:hover { border-color: color-mix(in srgb, var(--pc, #8b5cf6) 65%, transparent); }
+.proj-card[data-spotlight]::before { background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), color-mix(in srgb, var(--pc, #8b5cf6) 22%, transparent), transparent 60%); }
+
+/* inclinação 3D seguindo o mouse (--rx/--ry vêm do components/Cursor) */
+[data-tilt] { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .45s cubic-bezier(.2,.7,.2,1), translate .3s cubic-bezier(.2,.7,.2,1), border-color .3s; }
+
 /* brilho que atravessa o botão */
 .shine { position: relative; overflow: hidden; isolation: isolate; }
 .shine::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; translate: -120% 0;

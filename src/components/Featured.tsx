@@ -26,9 +26,11 @@ export default function Featured({ projects, total }: { projects: Project[]; tot
             <Link
               href={`/projects/${p.slug}`}
               data-spotlight
-              className="group relative grid lg:grid-cols-12 h-full overflow-hidden rounded-3xl border border-line hover:border-violet-500/50 bg-surface transition-colors duration-500"
+              data-tilt
+              style={{ "--pc": p.accent } as CSSProperties}
+              className="proj-card group relative grid lg:grid-cols-12 h-full overflow-hidden rounded-3xl border border-line bg-surface"
             >
-              <div className={`relative lg:col-span-7 overflow-hidden min-h-[16rem] ${p.mockup ? "bg-[radial-gradient(circle_at_50%_60%,#1c1530,#0d0d0d_70%)]" : "bg-surface-2"}`}>
+              <div className={`relative lg:col-span-7 overflow-hidden min-h-[16rem] ${p.mockup ? "proj-glow" : "bg-surface-2"}`}>
                 <div className="fc-img absolute inset-0">
                   <Image
                     src={p.image}
