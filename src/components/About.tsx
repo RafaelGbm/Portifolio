@@ -26,7 +26,7 @@ export default function About({ profile }: { profile: Profile }) {
         <div className="lg:col-span-7">
           <h3 className="text-5xl lg:text-6xl font-black text-fg mb-8 leading-[0.95] tracking-tighter">
             <span className="block overflow-hidden"><span className="s-line block" style={range(9, 18)}>Frontend</span></span>
-            <span className="block overflow-hidden"><span className="s-line block text-accent" style={range(13, 22)}>Developer</span></span>
+            <span className="block overflow-hidden"><span className="s-line block text-accent" style={range(13, 22)}><em className="accent-serif">Developer</em></span></span>
           </h3>
           {/* cada palavra acende conforme o scroll avança */}
           <p className="text-fg-2 leading-relaxed mb-10 max-w-xl">

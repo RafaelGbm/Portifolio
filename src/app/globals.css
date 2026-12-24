@@ -35,7 +35,33 @@ html { scroll-behavior: smooth; }
 }
 @keyframes theme-icon { from { rotate: -90deg; scale: .4; opacity: 0; } }
 .theme-icon { animation: theme-icon .5s cubic-bezier(.2,.7,.2,1); }
-body { min-height: 100vh; background: rgb(var(--bg)); color: rgb(var(--fg)); }
+body { min-height: 100vh; color: rgb(var(--fg)); background: var(--dots), rgb(var(--bg)); }
+
+/* grade de pontinhos (fundo da página e de cada cena) */
+:root { --dots: radial-gradient(rgb(var(--fg) / .07) 1px, transparent 1.4px) 0 0 / 26px 26px; }
+
+/* grão de filme sutil por cima de tudo (imagem estática, não pesa); no claro, grão escuro */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 80; pointer-events: none; opacity: .05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+:root[data-theme="light"] body::after {
+  opacity: .06;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+/* palavras de destaque em serifada itálica (contraste com a Inter pesada) */
+.accent-serif { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; padding-right: .04em; }
+
+/* rodapé: "/GASPAR_" gigante, cortado na base */
+.footer-mark { overflow: hidden; margin-top: 2.5rem; line-height: .78; height: .62em; font-size: 19vw; text-align: center; white-space: nowrap;
+  font-family: var(--font-mono), ui-monospace, monospace; font-weight: 800; letter-spacing: -.06em;
+  color: rgb(var(--fg) / .08); }
+.footer-mark > span { display: inline-block; }
+@supports (animation-timeline: view()) {
+  @keyframes wordmark { from { opacity: 0; letter-spacing: .12em; translate: 0 45%; } to { opacity: 1; letter-spacing: -.06em; translate: 0 0; } }
+  .footer-mark > span { animation: wordmark linear both; animation-timeline: view(); animation-range: entry 5% entry 100%; }
+}
 ::selection { background: rgba(139, 92, 246, 0.4); }
 
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
@@ -196,7 +222,7 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
     /* -125vh: a próxima cena fica presa 25vh antes da atual sair; nesses 25vh a íris abre por cima */
     .scene + .scene { margin-top: -125vh; }
     .scene-pane {
-      position: sticky; top: 0; height: 100vh; overflow: hidden; padding-block: 0; background: rgb(var(--bg));
+      position: sticky; top: 0; height: 100vh; overflow: hidden; padding-block: 0; background: var(--dots), rgb(var(--bg));
       animation: pane-in linear both, pane-out linear both;
       animation-timeline: --scene, --scene;
       animation-range: contain 0% contain 25vh, contain calc(100% - 25vh) contain 100%;
@@ -264,6 +290,7 @@ html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .footer-mark > span { animation: none; }
   ::view-transition-new(root) { animation: none; }
   .theme-icon { animation: none; }
   .marquee, .cursor-blink { animation: none; }

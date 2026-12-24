@@ -62,7 +62,7 @@ export default function Hero({ profile }: { profile: Profile }) {
       <div className="h-out-l absolute z-30 left-6 lg:left-16 bottom-8 lg:bottom-14 max-w-[15rem] sm:max-w-sm">
         <div className="rise" style={{ ["--i" as string]: 4 }}>
           <p className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tighter leading-[0.95] mb-4">
-            Código, <span className="text-accent">produto</span> &amp; interface.
+            Código, <em className="accent-serif text-accent">produto</em> &amp; interface.
           </p>
           <p className="hidden sm:block text-sm text-fg-2 leading-relaxed mb-4">
             Frontend Developer na Econverse, construindo e-commerces em VTEX, Shopify e Wake. Engenharia de Software na FIAP.
@@ -75,7 +75,7 @@ export default function Hero({ profile }: { profile: Profile }) {
       <div className="h-out-r absolute z-30 right-6 lg:right-16 bottom-8 lg:bottom-14 hidden md:block w-[16rem] lg:w-[20rem]">
         <div className="rise" style={{ ["--i" as string]: 5 }}>
           <div className="flex items-center gap-4 mb-6">
-            <Link href="/contact" data-magnetic className="shine inline-flex items-center gap-2 bg-white text-black text-sm font-semibold py-3 px-5 rounded-full hover:bg-violet-200 transition-colors">
+            <Link href="/contact" data-magnetic className="shine inline-flex items-center gap-2 bg-fg text-bg text-sm font-semibold py-3 px-5 rounded-full hover:bg-accent-2 transition-colors">
               Vamos conversar <ArrowUpRight size={14} />
             </Link>
             <a href="/CV.pdf" download="Rafael_Gaspar_CV.pdf" data-cursor="CV" className="u-grow text-sm text-fg-2 hover:text-white">Currículo</a>

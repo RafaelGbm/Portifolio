@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Instrument_Serif, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import SmoothScroll from "@/components/SmoothScroll";
@@ -13,6 +13,8 @@ import { getProfile } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+// só em palavras de destaque (ex.: "produto"); itálico 400, um arquivo pequeno
+const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-serif", display: "swap" });
 // "optional": se a fonte não chegar logo, fica a reserva monoespaçada nesta visita, sem trocar e empurrar o layout (CLS)
 const mono = JetBrains_Mono({
   subsets: ["latin"],
@@ -63,7 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   };
   return (
     // suppressHydrationWarning: o data-theme é aplicado pelo script antes do React hidratar
-    <html lang="pt-BR" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="pt-BR" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

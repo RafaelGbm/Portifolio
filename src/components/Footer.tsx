@@ -31,6 +31,10 @@ export default function Footer({ profile }: { profile: Profile }) {
         </div>
         <p className="font-mono text-[10px] uppercase tracking-widest text-muted-5">© {new Date().getFullYear()}</p>
       </div>
+      {/* assinatura gigante: sobe e se ajusta quando entra na tela (CSS, sem JS) */}
+      <div aria-hidden className="footer-mark select-none">
+        <span><span className="text-accent-strong/40">/</span>GASPAR<span className="text-accent-strong/40">_</span></span>
+      </div>
     </footer>
   );
 }
