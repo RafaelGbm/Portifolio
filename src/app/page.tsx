@@ -37,7 +37,7 @@ export default async function Home() {
       <Scene h="220vh" label="Tecnologias">
         <Skills skills={skills} />
       </Scene>
-      <Scene h={`${featured.length * 85 + 100}vh`} label="Projetos em destaque">
+      <Scene h={`${(featured.length + 1) * 60 + 100}vh`} label="Projetos em destaque">
         <Featured projects={featured} total={projects.length} />
       </Scene>
       <Scene h="300vh" label="Trajetória">
