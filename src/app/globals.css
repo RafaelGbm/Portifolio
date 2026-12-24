@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; color-scheme: dark; }
+body { min-height: 100vh; background: #080808; color: #f0f0f0; }
+::selection { background: rgba(139, 92, 246, 0.4); }
+
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.cursor-blink { animation: blink 1s step-end infinite; }
+
+/* paint-order: o contorno vai por baixo do preenchimento, então só a borda externa aparece */
+.text-stroke { -webkit-text-stroke: 4px #f0f0f0; paint-order: stroke fill; color: #080808; }
+
+@keyframes marquee-forward { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes marquee-reverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.marquee { animation: marquee-forward var(--speed, 35s) linear infinite; will-change: transform; }
+.marquee.reverse { animation-name: marquee-reverse; }
+
+/* =====================================================================
+   ENTRADA (por tempo): intro "GET / → 200 OK" e hero
+   ===================================================================== */
+@keyframes rise { from { opacity: 0; transform: translateY(0.6em); } to { opacity: 1; transform: none; } }
+.rise { opacity: 0; animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * 90ms + var(--base, 80ms)); }
+.after-intro { --base: 1050ms; }
+
+@keyframes unmask { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+.photo-reveal { clip-path: inset(100% 0 0 0); animation: unmask 1.3s cubic-bezier(.7,0,.2,1) forwards; animation-delay: var(--base, .25s); }
+
+
+/* foto: luz violeta lateral (screen) + sombra na base, recortadas no formato da própria foto */
+.photo-fx { position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: url(/_next/image?url=%2Frafael-hero.webp&w=384&q=75) center / 100% 100% no-repeat; mask: url(/_next/image?url=%2Frafael-hero.webp&w=384&q=75) center / 100% 100% no-repeat; }
+.photo-rim { background: linear-gradient(100deg, rgb(167 139 250 / .55), rgb(124 92 255 / 0) 38%), linear-gradient(260deg, rgb(56 189 248 / .25), transparent 30%);
+  mix-blend-mode: screen; opacity: .7; transition: opacity .6s ease; }
+.photo-shade { background: linear-gradient(to top, #080808 0%, rgb(8 8 8 / .75) 14%, rgb(8 8 8 / 0) 42%); }
+.photo-hover { transition: scale .8s cubic-bezier(.2,.7,.2,1), filter .6s ease; }
+.photo-hover:hover { scale: 1.025; }
+.photo-hover:hover .photo-rim { opacity: 1; }
+
+/* transição entre páginas e intro (ver components/RouteTransition) */
+.rt, .rt-open { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
+  background: #0b0b10; border-block: 2px solid #8b5cf6; color: #fff; padding: 1.5rem; }
+.rt { visibility: hidden; translate: 0 101%; }
+.rt[data-phase="cover"] { visibility: visible; translate: 0 0; transition: translate .38s cubic-bezier(.76,0,.24,1); }
+.rt[data-phase="done"] { visibility: visible; translate: 0 -101%; transition: translate .5s cubic-bezier(.76,0,.24,1) .12s; }
+.rt__req { display: flex; flex-wrap: wrap; justify-content: center; gap: .35em 1ch; font-family: var(--font-mono), ui-monospace, monospace; font-size: clamp(1rem, 2.6vw, 1.7rem); }
+.rt__typed { display: inline-block; white-space: nowrap; overflow: hidden; }
+.rt__ok { color: #9fe3b8; opacity: 0; transition: opacity .12s; }
+.rt[data-phase="done"] .rt__ok { opacity: 1; }
+@keyframes rt-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+.rt[data-phase="cover"] .rt__typed { animation: rt-type .3s steps(var(--n, 8), end) .08s both; }
+@keyframes rt-open-out { to { translate: 0 -101%; visibility: hidden; } }
+@keyframes fade-in { to { opacity: 1; } }
+.rt-open { animation: rt-open-out .55s cubic-bezier(.76,0,.24,1) .85s forwards; }
+.rt-open .rt__typed { animation: rt-type .35s steps(var(--n, 8), end) .1s both; }
+.rt-open .rt__ok { animation: fade-in .1s linear .55s forwards; }
+
+/* =====================================================================
+   HOVER
+   ===================================================================== */
+[data-magnetic] { transition: translate .35s cubic-bezier(.2,.7,.2,1); }
+
+/* brilho que segue o mouse (variáveis --sx/--sy vêm do components/Cursor) */
+[data-spotlight] { position: relative; isolation: isolate; }
+[data-spotlight]::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0; transition: opacity .4s ease;
+  background: radial-gradient(420px circle at var(--sx, 50%) var(--sy, 50%), rgb(139 92 246 / .16), transparent 60%); }
+[data-spotlight]:hover::before { opacity: 1; }
+
+/* brilho que atravessa o botão */
+.shine { position: relative; overflow: hidden; isolation: isolate; }
+.shine::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; translate: -120% 0;
+  background: linear-gradient(105deg, transparent 30%, rgb(255 255 255 / .45) 50%, transparent 70%); }
+.shine:hover::after { translate: 120% 0; transition: translate .7s cubic-bezier(.2,.7,.2,1); }
+
+/* sublinhado que cresce */
+.u-grow { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .35s cubic-bezier(.2,.7,.2,1); }
+.u-grow:hover { background-size: 100% 1px; }
+
+/* barra que preenche a linha no hover */
+.row-fill { position: relative; isolation: isolate; }
+.row-fill::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(139 92 246 / .12), transparent 70%);
+  transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.row-fill:hover::before { transform: scaleX(1); }
+
+.chip { transition: translate .3s cubic-bezier(.2,.7,.2,1), border-color .3s, background-color .3s; }
+.chip img { filter: grayscale(1) opacity(.6); transition: filter .3s; }
+.chip:hover { translate: 0 -3px; border-color: rgb(139 92 246 / .6); background-color: rgb(139 92 246 / .08); }
+.chip:hover img { filter: none; }
+.chip:hover span { color: #f0f0f0; }
+
+/* brilho violeta que acompanha o mouse no site todo (posição vem do components/Cursor, só transform) */
+.cur-glow { position: fixed; left: 0; top: 0; z-index: 45; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; pointer-events: none;
+  border-radius: 9999px; background: radial-gradient(closest-side, rgb(139 92 246 / .16), rgb(139 92 246 / .05) 45%, transparent);
+  mix-blend-mode: screen; opacity: 0; transition: opacity .5s; will-change: transform; }
+html.has-cursor .cur-glow { opacity: 1; }
+
+/* cursor próprio */
+html.has-cursor, html.has-cursor * { cursor: none !important; }
+html.has-cursor input, html.has-cursor textarea { cursor: text !important; }
+.cur-dot, .cur-ring { position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none; border-radius: 9999px; opacity: 0; transition: opacity .3s; }
+html.has-cursor .cur-dot, html.has-cursor .cur-ring { opacity: 1; }
+.cur-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: #fff; mix-blend-mode: difference; }
+.cur-ring { width: 34px; height: 34px; margin: -17px 0 0 -17px; border: 1px solid rgb(255 255 255 / .5); mix-blend-mode: difference;
+  display: grid; place-items: center; transition: width .3s, height .3s, margin .3s, background-color .3s, border-color .3s, opacity .3s; }
+.cur-ring span { font: 700 9px/1 var(--font-mono), monospace; letter-spacing: .08em; color: #000; opacity: 0; transition: opacity .2s; }
+.cur-ring[data-state="link"] { width: 58px; height: 58px; margin: -29px 0 0 -29px; background: #fff; border-color: #fff; }
+.cur-ring[data-state="link"] span { opacity: 1; }
+.cur-ring[data-state="link"] + .cur-dot, .cur-dot.hide { opacity: 0; }
+
+/* =====================================================================
+   CENAS (scroll-driven, CSS puro)
+   Cada <section class="scene"> é alta (var(--h)) e tem um painel fixo (sticky) de 100vh.
+   O scroll não move o conteúdo: só avança a animação dentro do painel.
+   Entre cenas, o painel que sai some e o próximo aparece no mesmo lugar.
+   Sem suporte (Firefox, Safari antigo), no celular ou com "reduzir movimento": vira uma página normal.
+   ===================================================================== */
+.scene { position: relative; }
+.scene-pane { position: relative; padding-block: 6rem; }
+.count::before { content: attr(data-to); }
+.fc-ui { display: none; }
+
+@property --num { syntax: "<integer>"; inherits: false; initial-value: 0; }
+@property --cur { syntax: "<integer>"; inherits: false; initial-value: 1; }
+
+/* troca de cena: a nova abre em íris (círculo) por cima; a antiga encolhe e escurece por baixo */
+@keyframes pane-in { from { clip-path: circle(0% at 50% 55%); visibility: hidden; } to { clip-path: circle(75% at 50% 55%); visibility: visible; } }
+@keyframes pane-out { to { opacity: .2; scale: .93; } }
+
+@keyframes ep-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes up { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+@keyframes line-up { from { translate: 0 105%; } to { translate: 0 0; } }
+@keyframes lit { from { opacity: .13; } to { opacity: 1; } }
+@keyframes count { from { --num: 0; } to { --num: var(--to-n); } }
+@keyframes slide-l { to { translate: -42vw 0; opacity: 0; } }
+@keyframes slide-r { to { translate: 42vw 0; opacity: 0; } }
+@keyframes away-l { to { translate: -8vw 0; opacity: 0; } }
+@keyframes away-r { to { translate: 8vw 0; opacity: 0; } }
+@keyframes fade-out { to { opacity: 0; } }
+@keyframes photo-push { to { scale: 1.2; translate: -50% 6vh; } }
+@keyframes shade-in { from { opacity: 0; } to { opacity: .8; } }
+@keyframes glow-up { to { scale: 1.6; opacity: .55; } }
+@keyframes next-in { from { opacity: 0; translate: 0 20px; } to { opacity: 1; translate: 0 0; } }
+@keyframes row-a { from { translate: 6% 0; } to { translate: -28% 0; } }
+@keyframes row-b { from { translate: -28% 0; } to { translate: 6% 0; } }
+@keyframes fc-in { from { clip-path: inset(100% 0 0 0 round 1.5rem); } to { clip-path: inset(0 0 0 0 round 1.5rem); } }
+@keyframes fc-zoom { from { scale: 1.3; } to { scale: 1; } }
+@keyframes fc-out { to { scale: .88; translate: 0 -4%; } }
+@keyframes fc-shade { to { opacity: .8; } }
+@keyframes cur { from { --cur: 1; } to { --cur: var(--n); } }
+@keyframes bar { from { scale: 0 1; } to { scale: 1 1; } }
+@keyframes rail { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes dot-on { from { opacity: .25; scale: .5; } to { opacity: 1; scale: 1; } }
+@keyframes item-on { from { opacity: .12; translate: -18px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes fill-text { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes pop { from { opacity: 0; scale: .7; } to { opacity: 1; scale: 1; } }
+
+@supports (animation-timeline: view()) {
+  @media (min-width: 1024px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+    .scene { height: var(--h, 240vh); view-timeline: --scene block; }
+    /* -125vh: a próxima cena fica presa 25vh antes da atual sair; nesses 25vh a íris abre por cima */
+    .scene + .scene { margin-top: -125vh; }
+    .scene-pane {
+      position: sticky; top: 0; height: 100vh; overflow: hidden; padding-block: 0; background: #080808;
+      animation: pane-in linear both, pane-out linear both;
+      animation-timeline: --scene, --scene;
+      animation-range: contain 0% contain 25vh, contain calc(100% - 25vh) contain 100%;
+    }
+    .scene.is-first .scene-pane { animation-name: none, pane-out; }
+    .scene.is-last .scene-pane { animation-name: pane-in, none; }
+
+    /* cabeçalho "GET /rota ── 200 OK" é digitado; o título sobe */
+    .scene .ep-row { animation: ep-type linear both; animation-timeline: --scene; animation-range: contain 2% contain 12%; }
+    .scene .ep-title { animation: up linear both; animation-timeline: --scene; animation-range: contain 5% contain 15%; }
+
+    .s-up { animation: up linear both; animation-timeline: --scene; animation-range: contain var(--a, 10%) contain var(--b, 20%); }
+    .s-line { animation: line-up linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
+    .s-lit { animation: lit linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
+    .s-pop { animation: pop linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
+    .s-item { animation: item-on linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
+    .s-count::before { content: counter(num); }
+    .s-count { counter-reset: num var(--num); animation: count linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
+
+    /* hero: o nome se abre, o texto sai pelos lados, a foto avança e escurece */
+    .h-name-l { display: inline-block; animation: slide-l linear both; animation-timeline: --scene; animation-range: contain 0% contain 45%; }
+    .h-name-r { display: inline-block; animation: slide-r linear both; animation-timeline: --scene; animation-range: contain 0% contain 45%; }
+    .h-out-l { animation: away-l linear both; animation-timeline: --scene; animation-range: contain 0% contain 25%; }
+    .h-out-r { animation: away-r linear both; animation-timeline: --scene; animation-range: contain 0% contain 25%; }
+    .h-top { animation: fade-out linear both; animation-timeline: --scene; animation-range: contain 0% contain 20%; }
+    .h-photo { animation: photo-push linear both; animation-timeline: --scene; animation-range: contain 0% contain 100%; }
+    .h-shade { animation: shade-in linear both; animation-timeline: --scene; animation-range: contain 20% contain 50%; }
+    .h-glow { animation: glow-up linear both; animation-timeline: --scene; animation-range: contain 0% contain 100%; }
+    /* "GET /about → 200 OK" termina em 58% e fica parado até a íris começar (~82%) */
+    .h-next { animation: next-in linear both; animation-timeline: --scene; animation-range: contain 44% contain 54%; }
+    .h-next .rt__typed { animation: ep-type linear both; animation-timeline: --scene; animation-range: contain 46% contain 58%; }
+
+    /* stack: as fileiras andam na horizontal enquanto você rola na vertical */
+    .row-a { animation: row-a linear both; animation-timeline: --scene; animation-range: contain 0% contain 100%; }
+    .row-b { animation: row-b linear both; animation-timeline: --scene; animation-range: contain 0% contain 100%; }
+
+    /* destaques: os cards trocam no mesmo lugar */
+    .fc-ui { display: flex; }
+    .fc-box { height: 60vh; }
+    .fc { position: absolute; inset: 0;
+      animation: fc-in linear both, fc-out linear both; animation-timeline: --scene, --scene;
+      animation-range:
+        contain calc((var(--i) - .5) / var(--n) * 100%) contain calc((var(--i) + .02) / var(--n) * 100%),
+        contain calc((var(--i) + .55) / var(--n) * 100%) contain calc((var(--i) + 1.02) / var(--n) * 100%); }
+    .fc.is-last { animation-name: fc-in, none; }
+    .fc .fc-img { animation: fc-zoom linear both; animation-timeline: --scene;
+      animation-range: contain calc((var(--i) - .5) / var(--n) * 100%) contain calc((var(--i) + .3) / var(--n) * 100%); }
+    .fc-shade { animation: fc-shade linear both; animation-timeline: --scene;
+      animation-range: contain calc((var(--i) + .55) / var(--n) * 100%) contain calc((var(--i) + 1.02) / var(--n) * 100%); }
+    .fc.is-last .fc-shade { animation: none; }
+    .fc-count::before { content: counter(c, decimal-leading-zero); }
+    .fc-count { counter-reset: c var(--cur); animation: cur linear both; animation-timeline: --scene;
+      animation-range: contain calc(50% / var(--n)) contain calc(100% - 50% / var(--n)); }
+    .fc-bar { transform-origin: left; animation: bar linear both; animation-timeline: --scene; animation-range: contain 0% contain 100%; }
+
+    /* trajetória: a linha do tempo se preenche e cada item acende */
+    .t-rail { transform-origin: top; animation: rail linear both; animation-timeline: --scene; animation-range: contain 8% contain 70%; }
+    .t-dot { animation: dot-on linear both; animation-timeline: --scene; animation-range: contain var(--a) contain var(--b); }
+
+    /* CTA: o título se "pinta" conforme o scroll */
+    .s-fill { background: linear-gradient(90deg, #f0f0f0 0 50%, #2a2a2a 50% 100%) 100% 0 / 200% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: fill-text linear both; animation-timeline: --scene; animation-range: contain 8% contain 45%; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee, .cursor-blink { animation: none; }
+  .rise { opacity: 1; animation: none; }
+  .photo-reveal { clip-path: none; animation: none; }
+  .rt-open { display: none; }
+}
